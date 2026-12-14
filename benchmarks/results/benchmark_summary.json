@@ -1,0 +1,471 @@
+{
+  "hardware": {
+    "cpu_model": "12th Gen Intel(R) Core(TM) i7-12700H",
+    "cpu_cores_physical": 14,
+    "cpu_cores_logical": 20,
+    "ram_total_mb": 16088.05,
+    "ram_available_mb": 3852.14,
+    "cuda_available": true,
+    "gpu_name": "NVIDIA GeForce RTX 3060 Laptop GPU",
+    "vram_total_mb": 6144.0,
+    "vram_available_mb": 5427.0,
+    "available_backends": {
+      "openai_compatible": true,
+      "llamacpp_server": true,
+      "ollama": true,
+      "callable": true,
+      "mock": true,
+      "llamacpp_python": false,
+      "huggingface": false,
+      "sentence_transformers": false
+    },
+    "captured_at": "2026-12-14T12:03:33.122249Z"
+  },
+  "dataset": {
+    "total_prompts": 120,
+    "classifier_train": 32,
+    "router_train": 24,
+    "validation": 16,
+    "test": 48,
+    "leakage_verified_clean": true
+  },
+  "task_classification": {
+    "rule_based": {
+      "classifier": "rule_based",
+      "accuracy": 0.6875,
+      "macro_f1": 0.6068,
+      "sample_count": 48
+    },
+    "sklearn": {
+      "logistic_regression": {
+        "accuracy": 0.8958,
+        "macro_f1": 0.8755,
+        "sample_count": 48
+      },
+      "linear_svm": {
+        "accuracy": 0.8958,
+        "macro_f1": 0.8948,
+        "sample_count": 48
+      },
+      "naive_bayes": {
+        "accuracy": 0.9167,
+        "macro_f1": 0.8917,
+        "sample_count": 48
+      }
+    },
+    "hybrid": {
+      "classifier": "hybrid_rule_plus_logreg",
+      "accuracy": 0.8958,
+      "macro_f1": 0.8294,
+      "sample_count": 48
+    }
+  },
+  "profiles": [
+    {
+      "model_name": "qwen2.5-1.5b-cpu",
+      "device_type": "cpu",
+      "model_version": "2.5",
+      "quantization": "Q4_K_M",
+      "backend_type": "llamacpp_server",
+      "runtime_version": "llama.cpp-server",
+      "fingerprint": "ee3d00fcb9c068e7",
+      "sample_count": 4,
+      "load_time_ms": 1800.98,
+      "ttft_ms": 551.72,
+      "mean_latency_ms": 837.07,
+      "p50_latency_ms": 740.53,
+      "p95_latency_ms": 1226.87,
+      "tokens_per_second": 33.18,
+      "peak_ram_mb": 162.41,
+      "peak_vram_mb": null,
+      "task_accuracy": 1.0,
+      "structured_output_validity": 1.0,
+      "completion_rate": 1.0,
+      "per_task_accuracy": {
+        "general_qa": 1.0,
+        "mathematical_reasoning": 1.0,
+        "structured_json": 1.0,
+        "text_classification": 1.0
+      },
+      "created_at": "2026-12-14T12:03:38.291343Z"
+    },
+    {
+      "model_name": "qwen2.5-1.5b-cuda",
+      "device_type": "cuda",
+      "model_version": "2.5",
+      "quantization": "Q4_K_M",
+      "backend_type": "llamacpp_server",
+      "runtime_version": "llama.cpp-server",
+      "fingerprint": "9f2eed37e78048ff",
+      "sample_count": 4,
+      "load_time_ms": 1791.58,
+      "ttft_ms": 300.34,
+      "mean_latency_ms": 348.0,
+      "p50_latency_ms": 324.66,
+      "p95_latency_ms": 462.53,
+      "tokens_per_second": 128.2,
+      "peak_ram_mb": 164.62,
+      "peak_vram_mb": 1935.0,
+      "task_accuracy": 1.0,
+      "structured_output_validity": 1.0,
+      "completion_rate": 1.0,
+      "per_task_accuracy": {
+        "general_qa": 1.0,
+        "mathematical_reasoning": 1.0,
+        "structured_json": 1.0,
+        "text_classification": 1.0
+      },
+      "created_at": "2026-12-14T12:03:41.690748Z"
+    },
+    {
+      "model_name": "qwen2.5-3b-cuda",
+      "device_type": "cuda",
+      "model_version": "2.5",
+      "quantization": "Q4_K_M",
+      "backend_type": "llamacpp_server",
+      "runtime_version": "llama.cpp-server",
+      "fingerprint": "6d916c505c7c062a",
+      "sample_count": 4,
+      "load_time_ms": 2979.27,
+      "ttft_ms": 344.91,
+      "mean_latency_ms": 614.76,
+      "p50_latency_ms": 575.68,
+      "p95_latency_ms": 880.75,
+      "tokens_per_second": 83.26,
+      "peak_ram_mb": 163.46,
+      "peak_vram_mb": 2867.0,
+      "task_accuracy": 1.0,
+      "structured_output_validity": 1.0,
+      "completion_rate": 1.0,
+      "per_task_accuracy": {
+        "general_qa": 1.0,
+        "mathematical_reasoning": 1.0,
+        "structured_json": 1.0,
+        "text_classification": 1.0
+      },
+      "created_at": "2026-12-14T12:03:47.326303Z"
+    }
+  ],
+  "learned_router": {
+    "train_samples": 48,
+    "experimental": true
+  },
+  "confidence_calibration": {
+    "fitted": true,
+    "val_samples": 32,
+    "val_brier_before": 0.197,
+    "val_brier_after": 0.1875,
+    "val_ece_before": 0.075,
+    "val_ece_after": 0.0
+  },
+  "pareto_frontier": [
+    "always_large_3b",
+    "complexity_based"
+  ],
+  "total_benchmark_wall_seconds": 475.44,
+  "strategies": [
+    {
+      "strategy_name": "always_small_1.5b",
+      "sample_count": 48,
+      "verifiable_count": 48,
+      "overall_accuracy": 0.7917,
+      "macro_average_accuracy": 0.7963,
+      "per_task_accuracy": {
+        "code_explanation": 1.0,
+        "code_generation": 0.6667,
+        "general_qa": 1.0,
+        "information_extraction": 1.0,
+        "logical_reasoning": 0.5,
+        "mathematical_reasoning": 0.3333,
+        "structured_json": 0.8333,
+        "summarization": 1.0,
+        "text_classification": 0.8333
+      },
+      "json_validity_rate": 1.0,
+      "mean_latency_ms": 721.61,
+      "p50_latency_ms": 487.22,
+      "p95_latency_ms": 1464.18,
+      "model_selection_distribution": {
+        "qwen2.5-1.5b-cuda": 48
+      },
+      "escalation_rate": 0.0,
+      "avg_inference_calls_per_request": 1.0,
+      "total_generated_tokens": 2972,
+      "total_model_switching_overhead_ms": 1990.94,
+      "peak_ram_mb": 172.76,
+      "peak_vram_mb": 1725.0,
+      "is_theoretical_oracle": false,
+      "notes": ""
+    },
+    {
+      "strategy_name": "always_large_3b",
+      "sample_count": 48,
+      "verifiable_count": 48,
+      "overall_accuracy": 0.8125,
+      "macro_average_accuracy": 0.7963,
+      "per_task_accuracy": {
+        "code_explanation": 0.6667,
+        "code_generation": 0.6667,
+        "general_qa": 1.0,
+        "information_extraction": 1.0,
+        "logical_reasoning": 0.6667,
+        "mathematical_reasoning": 0.6667,
+        "structured_json": 0.8333,
+        "summarization": 1.0,
+        "text_classification": 0.6667
+      },
+      "json_validity_rate": 1.0,
+      "mean_latency_ms": 1130.87,
+      "p50_latency_ms": 774.44,
+      "p95_latency_ms": 2393.83,
+      "model_selection_distribution": {
+        "qwen2.5-3b-cuda": 48
+      },
+      "escalation_rate": 0.0,
+      "avg_inference_calls_per_request": 1.0,
+      "total_generated_tokens": 3581,
+      "total_model_switching_overhead_ms": 2647.73,
+      "peak_ram_mb": 171.31,
+      "peak_vram_mb": 2659.0,
+      "is_theoretical_oracle": false,
+      "notes": ""
+    },
+    {
+      "strategy_name": "round_robin",
+      "sample_count": 48,
+      "verifiable_count": 48,
+      "overall_accuracy": 0.7917,
+      "macro_average_accuracy": 0.7778,
+      "per_task_accuracy": {
+        "code_explanation": 0.6667,
+        "code_generation": 0.6667,
+        "general_qa": 1.0,
+        "information_extraction": 1.0,
+        "logical_reasoning": 0.6667,
+        "mathematical_reasoning": 0.3333,
+        "structured_json": 0.8333,
+        "summarization": 1.0,
+        "text_classification": 0.8333
+      },
+      "json_validity_rate": 1.0,
+      "mean_latency_ms": 3153.33,
+      "p50_latency_ms": 3086.86,
+      "p95_latency_ms": 4762.01,
+      "model_selection_distribution": {
+        "qwen2.5-1.5b-cuda": 24,
+        "qwen2.5-3b-cuda": 24
+      },
+      "escalation_rate": 0.0,
+      "avg_inference_calls_per_request": 1.0,
+      "total_generated_tokens": 3238,
+      "total_model_switching_overhead_ms": 110852.45,
+      "peak_ram_mb": 177.79,
+      "peak_vram_mb": 2657.0,
+      "is_theoretical_oracle": false,
+      "notes": ""
+    },
+    {
+      "strategy_name": "task_based",
+      "sample_count": 48,
+      "verifiable_count": 48,
+      "overall_accuracy": 0.7708,
+      "macro_average_accuracy": 0.7778,
+      "per_task_accuracy": {
+        "code_explanation": 1.0,
+        "code_generation": 0.6667,
+        "general_qa": 1.0,
+        "information_extraction": 1.0,
+        "logical_reasoning": 0.5,
+        "mathematical_reasoning": 0.3333,
+        "structured_json": 0.8333,
+        "summarization": 1.0,
+        "text_classification": 0.6667
+      },
+      "json_validity_rate": 1.0,
+      "mean_latency_ms": 1271.56,
+      "p50_latency_ms": 893.59,
+      "p95_latency_ms": 3343.82,
+      "model_selection_distribution": {
+        "qwen2.5-1.5b-cuda": 33,
+        "qwen2.5-3b-cuda": 15
+      },
+      "escalation_rate": 0.0,
+      "avg_inference_calls_per_request": 1.0,
+      "total_generated_tokens": 3147,
+      "total_model_switching_overhead_ms": 25100.23,
+      "peak_ram_mb": 174.87,
+      "peak_vram_mb": 2657.0,
+      "is_theoretical_oracle": false,
+      "notes": ""
+    },
+    {
+      "strategy_name": "complexity_based",
+      "sample_count": 48,
+      "verifiable_count": 48,
+      "overall_accuracy": 0.7917,
+      "macro_average_accuracy": 0.7963,
+      "per_task_accuracy": {
+        "code_explanation": 1.0,
+        "code_generation": 0.6667,
+        "general_qa": 1.0,
+        "information_extraction": 1.0,
+        "logical_reasoning": 0.5,
+        "mathematical_reasoning": 0.3333,
+        "structured_json": 0.8333,
+        "summarization": 1.0,
+        "text_classification": 0.8333
+      },
+      "json_validity_rate": 1.0,
+      "mean_latency_ms": 708.83,
+      "p50_latency_ms": 461.25,
+      "p95_latency_ms": 1445.22,
+      "model_selection_distribution": {
+        "qwen2.5-1.5b-cuda": 48
+      },
+      "escalation_rate": 0.0,
+      "avg_inference_calls_per_request": 1.0,
+      "total_generated_tokens": 2972,
+      "total_model_switching_overhead_ms": 1795.09,
+      "peak_ram_mb": 176.8,
+      "peak_vram_mb": 1725.0,
+      "is_theoretical_oracle": false,
+      "notes": ""
+    },
+    {
+      "strategy_name": "hybrid_balanced",
+      "sample_count": 48,
+      "verifiable_count": 48,
+      "overall_accuracy": 0.7917,
+      "macro_average_accuracy": 0.7963,
+      "per_task_accuracy": {
+        "code_explanation": 1.0,
+        "code_generation": 0.6667,
+        "general_qa": 1.0,
+        "information_extraction": 1.0,
+        "logical_reasoning": 0.5,
+        "mathematical_reasoning": 0.3333,
+        "structured_json": 0.8333,
+        "summarization": 1.0,
+        "text_classification": 0.8333
+      },
+      "json_validity_rate": 1.0,
+      "mean_latency_ms": 818.97,
+      "p50_latency_ms": 485.95,
+      "p95_latency_ms": 1977.81,
+      "model_selection_distribution": {
+        "qwen2.5-1.5b-cuda": 47,
+        "qwen2.5-3b-cuda": 1
+      },
+      "escalation_rate": 0.0,
+      "avg_inference_calls_per_request": 1.0,
+      "total_generated_tokens": 2972,
+      "total_model_switching_overhead_ms": 6642.2,
+      "peak_ram_mb": 176.78,
+      "peak_vram_mb": 2655.0,
+      "is_theoretical_oracle": false,
+      "notes": ""
+    },
+    {
+      "strategy_name": "learned_experimental",
+      "sample_count": 48,
+      "verifiable_count": 48,
+      "overall_accuracy": 0.7917,
+      "macro_average_accuracy": 0.7963,
+      "per_task_accuracy": {
+        "code_explanation": 1.0,
+        "code_generation": 0.6667,
+        "general_qa": 1.0,
+        "information_extraction": 1.0,
+        "logical_reasoning": 0.5,
+        "mathematical_reasoning": 0.3333,
+        "structured_json": 0.8333,
+        "summarization": 1.0,
+        "text_classification": 0.8333
+      },
+      "json_validity_rate": 1.0,
+      "mean_latency_ms": 813.84,
+      "p50_latency_ms": 469.06,
+      "p95_latency_ms": 1965.53,
+      "model_selection_distribution": {
+        "qwen2.5-1.5b-cuda": 47,
+        "qwen2.5-3b-cuda": 1
+      },
+      "escalation_rate": 0.0,
+      "avg_inference_calls_per_request": 1.0,
+      "total_generated_tokens": 2972,
+      "total_model_switching_overhead_ms": 6555.95,
+      "peak_ram_mb": 178.56,
+      "peak_vram_mb": 2655.0,
+      "is_theoretical_oracle": false,
+      "notes": ""
+    },
+    {
+      "strategy_name": "model_cascade",
+      "sample_count": 48,
+      "verifiable_count": 48,
+      "overall_accuracy": 0.7917,
+      "macro_average_accuracy": 0.7963,
+      "per_task_accuracy": {
+        "code_explanation": 1.0,
+        "code_generation": 0.6667,
+        "general_qa": 1.0,
+        "information_extraction": 1.0,
+        "logical_reasoning": 0.5,
+        "mathematical_reasoning": 0.3333,
+        "structured_json": 0.8333,
+        "summarization": 1.0,
+        "text_classification": 0.8333
+      },
+      "json_validity_rate": 1.0,
+      "mean_latency_ms": 816.85,
+      "p50_latency_ms": 467.6,
+      "p95_latency_ms": 1912.24,
+      "model_selection_distribution": {
+        "qwen2.5-1.5b-cuda": 47,
+        "qwen2.5-3b-cuda": 1
+      },
+      "escalation_rate": 0.0,
+      "avg_inference_calls_per_request": 1.0,
+      "total_generated_tokens": 2972,
+      "total_model_switching_overhead_ms": 6517.66,
+      "peak_ram_mb": 176.8,
+      "peak_vram_mb": 2655.0,
+      "is_theoretical_oracle": false,
+      "notes": ""
+    },
+    {
+      "strategy_name": "retrospective_oracle",
+      "sample_count": 48,
+      "verifiable_count": 48,
+      "overall_accuracy": 0.875,
+      "macro_average_accuracy": 0.8704,
+      "per_task_accuracy": {
+        "code_explanation": 1.0,
+        "code_generation": 0.6667,
+        "general_qa": 1.0,
+        "information_extraction": 1.0,
+        "logical_reasoning": 0.6667,
+        "mathematical_reasoning": 0.6667,
+        "structured_json": 1.0,
+        "summarization": 1.0,
+        "text_classification": 0.8333
+      },
+      "json_validity_rate": 1.0,
+      "mean_latency_ms": 754.52,
+      "p50_latency_ms": 488.36,
+      "p95_latency_ms": 1485.0,
+      "model_selection_distribution": {
+        "qwen2.5-1.5b-cuda": 39,
+        "qwen2.5-3b-cuda": 9
+      },
+      "escalation_rate": 0.0,
+      "avg_inference_calls_per_request": 1.0,
+      "total_generated_tokens": 3031,
+      "total_model_switching_overhead_ms": 1990.94,
+      "peak_ram_mb": null,
+      "peak_vram_mb": null,
+      "is_theoretical_oracle": true,
+      "notes": "Retrospective theoretical upper bound computed post-hoc from per-model ground-truth evaluations; not achievable in production without prior answer knowledge."
+    }
+  ]
+}

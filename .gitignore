@@ -1,0 +1,46 @@
+# Virtual environments & build artifacts
+.venv/
+venv/
+env/
+build/
+dist/
+*.egg-info/
+.eggs/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Local runtime binaries and model weights (never commit)
+.runtime/
+models/
+*.gguf
+*.bin
+*.safetensors
+*.pt
+*.pth
+*.onnx
+
+# Databases, caches, and logs
+*.db
+*.sqlite
+*.sqlite3
+*.log
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+coverage.xml
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.tmp
+
+# Secrets / local env
+.env
+.env.*
+*.pem
+*.key
